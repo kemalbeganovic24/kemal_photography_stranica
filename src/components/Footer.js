@@ -1,11 +1,26 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import {Camera,Instagram, Facebook, Twitter, Mail, Phone, Linkedin} from 'lucide-react';
+import { Camera, Instagram, Facebook, Mail, Phone, Linkedin } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { CONTACT, telLink, mailLink } from '../data/contact';
+
+const socials = [
+    { href: CONTACT.instagram, label: 'Instagram', Icon: Instagram },
+    { href: CONTACT.facebook, label: 'Facebook', Icon: Facebook },
+    { href: CONTACT.linkedin, label: 'LinkedIn', Icon: Linkedin },
+];
 
 const Footer = () => {
     const { t } = useTranslation();
     const currentYear = new Date().getFullYear();
+
+    const links = [
+        { to: '/', label: t('nav_home') },
+        { to: '/portfolio', label: t('nav_portfolio') },
+        { to: '/services', label: t('nav_services') },
+        { to: '/about', label: t('nav_about') },
+        { to: '/contact', label: t('nav_contact') },
+    ];
 
     return (
         <footer className="bg-slate-900 text-white pt-16 pb-8">
@@ -16,67 +31,63 @@ const Footer = () => {
                         <Link to="/" className="flex items-center gap-2 text-2xl font-bold tracking-tight mb-4">
                             <Camera className="h-8 w-8 text-fuchsia-500" />
                             <span className="bg-gradient-to-r from-fuchsia-500 to-orange-400 bg-clip-text text-transparent">
-                                Foto Kemal
+                                Kemal Photography
                             </span>
                         </Link>
-                        <p className="text-gray-400 leading-relaxed">
-                            {t('footer_desc', 'Profesionalno bilježenje vaših najvažnijih životnih trenutaka kroz objektiv kreativnosti i strasti.')}
-                        </p>
+                        <p className="text-gray-400 leading-relaxed">{t('footer_desc')}</p>
                     </div>
 
-                    {/* Brzi Linkovi */}
+                    {/* Brzi linkovi */}
                     <div>
-                        <h4 className="text-lg font-semibold mb-4 text-orange-400">{t('footer_links_title', 'Brzi linkovi')}</h4>
+                        <h4 className="text-lg font-semibold mb-4 text-orange-400">{t('footer_links_title')}</h4>
                         <ul className="space-y-2">
-                            <li>
-                                <Link to="/" className="text-gray-400 hover:text-white transition-colors">{t('nav_home', 'Početna')}</Link>
-                            </li>
-                            <li>
-                                <Link to="/portfolio" className="text-gray-400 hover:text-white transition-colors">{t('nav_portfolio', 'Portfolio')}</Link>
-                            </li>
-                            <li>
-                                <Link to="/services" className="text-gray-400 hover:text-white transition-colors">{t('nav_services', 'Usluge')}</Link>
-                            </li>
-                            <li>
-                                <Link to="/about" className="text-gray-400 hover:text-white transition-colors">{t('nav_about', 'O meni')}</Link>
-                            </li>
-                            <li>
-                                <Link to="/contact" className="text-gray-400 hover:text-white transition-colors">{t('nav_contact', 'Kontakt')}</Link>
-                            </li>
+                            {links.map((link) => (
+                                <li key={link.to}>
+                                    <Link to={link.to} className="text-gray-400 hover:text-white transition-colors">
+                                        {link.label}
+                                    </Link>
+                                </li>
+                            ))}
                         </ul>
                     </div>
 
                     {/* Kontakt i mreže */}
                     <div>
-                        <h4 className="text-lg font-semibold mb-4 text-orange-400">{t('footer_contact_title', 'Kontakt informacije')}</h4>
+                        <h4 className="text-lg font-semibold mb-4 text-orange-400">{t('footer_contact_title')}</h4>
                         <ul className="space-y-3 text-gray-400">
-                            <li className="flex items-center gap-2">
-                                <Phone className="h-5 w-5 text-fuchsia-500" />
-                                <span>+387 62 890 153</span>
+                            <li>
+                                <a href={telLink} className="flex items-center gap-2 hover:text-white transition-colors">
+                                    <Phone className="h-5 w-5 text-fuchsia-500" />
+                                    <span>{CONTACT.phoneDisplay}</span>
+                                </a>
                             </li>
-                            <li className="flex items-center gap-2">
-                                <Mail className="h-5 w-5 text-fuchsia-500" />
-                                <span>kemalbeganovic77@gmail.com</span>
+                            <li>
+                                <a href={mailLink()} className="flex items-center gap-2 hover:text-white transition-colors break-all">
+                                    <Mail className="h-5 w-5 text-fuchsia-500 shrink-0" />
+                                    <span>{CONTACT.email}</span>
+                                </a>
                             </li>
-                            <li className="flex items-center gap-2 pt-2">
-                                <a href="https://www.instagram.com/kemal_.photography?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" className="text-gray-300 hover:text-fuchsia-600 transition-colors">
-                                    <Instagram className="h-5 w-5" />
-                                </a>
-                                <a href="https://www.facebook.com/share/17YYXbQzui/?mibextid=wwXIfr" className="text-gray-300 hover:text-fuchsia-600 transition-colors">
-                                    {/* eslint-disable-next-line react/jsx-no-undef */}
-                                    <Facebook className="h-5 w-5" />
-                                </a>
-                                <a href="https://www.linkedin.com/in/kemal-beganovi%C4%87-53a63b357/" className="text-gray-300 hover:text-fuchsia-600 transition-colors">
-                                    <Linkedin className="h-5 w-5" />
-                                </a>
-
+                            <li className="flex items-center gap-4 pt-2">
+                                {socials.map(({ href, label, Icon }) => (
+                                    <a
+                                        key={label}
+                                        href={href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={label}
+                                        title={label}
+                                        className="text-gray-300 hover:text-fuchsia-500 transition-colors"
+                                    >
+                                        <Icon className="h-5 w-5" />
+                                    </a>
+                                ))}
                             </li>
                         </ul>
                     </div>
                 </div>
 
                 <div className="border-t border-slate-800 pt-8 text-center text-gray-500 text-sm">
-                    <p>&copy; 2026 Kemal Photography. All rights reserved.</p>
+                    <p>&copy; {currentYear} Kemal Photography. {t('footer_rights')}</p>
                 </div>
             </div>
         </footer>

@@ -1,9 +1,65 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
+const savedLanguage = (() => {
+    try { return localStorage.getItem('lang') || 'bs'; } catch { return 'bs'; }
+})();
+
 const resources = {
     bs: {
         translation: {
+
+            // Zajedničko
+            "brand": "Kemal Photography",
+            "photos_count": "{{count}} fotografija",
+            "language": "Jezik",
+            "open_menu": "Otvori meni",
+            "close_menu": "Zatvori meni",
+            "meta_home": "Kemal Photography – fotograf iz Viteza",
+            "meta_portfolio": "Portfolio",
+            "meta_about": "O meni",
+            "meta_services": "Usluge i cijene",
+            "meta_contact": "Kontakt",
+            "meta_description": "Fotograf iz Viteza: vjenčanja, mature, portreti, sport i događaji u Srednjoj Bosni.",
+
+            // Portfolio filteri
+            "filter_all": "Sve",
+            "filter": {
+                "weddings": "Vjenčanja",
+                "proms": "Mature",
+                "portraits": "Portreti",
+                "events": "Događaji",
+                "sports": "Sport",
+                "travel": "Putovanja"
+            },
+
+            // Galerija
+            "event_about": "O ovom događaju",
+            "event_details": "Detalji o događaju",
+            "event_gallery": "Galerija slika",
+            "event_not_found_desc": "Galerija je trenutno u obradi ili je uklonjena.",
+            "lightbox_close": "Zatvori",
+            "lightbox_prev": "Prethodna fotografija",
+            "lightbox_next": "Sljedeća fotografija",
+
+            // Kontakt forma
+            "form_phone": "Broj telefona",
+            "form_date": "Datum događaja (ako je poznat)",
+            "form_send_whatsapp": "Pošalji na WhatsApp",
+            "form_send_email": "Pošalji e-mailom",
+            "form_hint": "Odgovaram na e-mail koji ste upisali, obično u roku od 24 sata.",
+            "form_sending": "Šaljem...",
+            "form_service": {
+                "weddings": "Vjenčanje",
+                "proms": "Matura",
+                "portraits": "Portretna sesija",
+                "events": "Događaj",
+                "sports": "Sport",
+                "other": "Ostalo"
+            },
+            "msg_greeting": "Pozdrav Kemale, šaljem upit preko web stranice.",
+            "contact_quick": "Najbrže preko poruke",
+            "service_inquiry": "Pošalji upit",
             // Navigacija
             "hero_capturing": "Bilježimo",
             "hero_moments": "prelijepe trenutke",
@@ -55,7 +111,7 @@ const resources = {
             "form_email": "E-mail adresa",
             "form_message": "Poruka",
             "form_submit": "Pošalji poruku",
-            "message_sent": "Poruka je uspješno poslata!",
+            "message_sent": "Poruka je uspješno poslana! Javit ću vam se uskoro.",
 
             "about_page_title": "O meni",
             "about_page_hero_text": "Zovem se Kemal i bavim se fotografijom sa ciljem da uhvatim trenutke koje se pamte. Bavim se portretima, događajima, sportom i kreativnom fotografijom, ali jednako volim i mir prirode gdje mogu fotografisati pejzaže. Editovanje u Lightroomu mi je posebno zadovoljstvo jer to mi je vrijeme za smirenje, uživanje i kreativnost, gdje svakoj fotografiji dam njen jedinstveni izgled i atmosferu.",
@@ -72,17 +128,17 @@ const resources = {
             },
             "services_hero_title": "Usluge",
             "equipment_title": "Fotografska oprema",
-            "equipment_subtitle": "Koristimo vrhunsku Canon optiku i profesionalna tijela kako bismo osigurali da svaki piksel na vašim fotografijama bude savršen.",
+            "equipment_subtitle": "Radim s Canon opremom i profesionalnim objektivima kako bi svaka fotografija bila oštra, jasna i spremna za print.",
             "equipment_cat": {
                 "cameras": "Kamere",
                 "lenses": "Canon EF i EF-S objektivi",
-                "accessories": "Osvetljenje i oprema"
+                "accessories": "Osvjetljenje i oprema"
             },
             "services_list": {
                 "weddings": {
                     "title": "Vjenčanja",
                     "description": "",
-                    "f1": "Cijelodnevno slikanje",
+                    "f1": "Cjelodnevno slikanje",
                     "f2": "Općinsko/Šerijatsko vjenčanje",
                     "f3": "Editovanje (Lightroom)",
                     "price": "Od 400 KM"
@@ -90,7 +146,13 @@ const resources = {
                 "portraits": {
                     "title": "Portretske sesije",
                     "description": "Portretske sesije za individualne osobe, grupe, porodice, parove i slično.",
-                    "f1": "1-4 sata sesije",
+                    "f1": "Sesija od 1 do 4 sata",
+                    "price": "Na upit"
+                },
+                "proms": {
+                    "title": "Mature",
+                    "description": "Individualne i grupne fotografije za maturske večeri i maturska slikanja.",
+                    "f1": "Slikanje na lokaciji po dogovoru",
                     "price": "Na upit"
                 },
                 "events": {
@@ -102,14 +164,14 @@ const resources = {
                 "sports": {
                     "title": "Sport",
                     "description": "",
-                    "f1": "Fudbal/Nogomet, Futsal, Košarka, Stoni tenis, tenis",
+                    "f1": "Nogomet, futsal, košarka, stolni tenis, tenis",
                     "price": "Na upit"
                 }
             },
             "contact_hero_title": "Kontaktiraj me!",
-            "contact_hero_subtitle": "Spreman/a za zabilježiti vaše posebne trenutke? Hajde da razgovaramo o vašim željama i stvorimo nešto posebno zajedno!",
+            "contact_hero_subtitle": "Spremni ste? Javite se i zajedno ćemo zabilježiti vaše posebne trenutke!",
             "contact_urgent_title": "Hitno javljanje",
-            "contact_urgent_desc": "Inače odgovorim u roku 24 sata, u slučaju hitne situacija nazovite na broj. Za kontakt koristite aplikaciju Whatsapp ili Viber!",
+            "contact_urgent_desc": "Obično odgovorim u roku od 24 sata. Ako je hitno, nazovite ili pišite na WhatsApp ili Viber.",
             "form_service_label": "Odaberite uslugu",
             "form_select_service": "-- Izaberite uslugu --",
             "message_failed": "Slanje poruke nije uspjelo. Pokušajte ponovo.",
@@ -120,80 +182,63 @@ const resources = {
                 "service": "Molimo odaberite uslugu",
                 "message": "Poruka mora imati najmanje 10 znakova"
             },
-            //title: t('events_data. .title'),
-            //location: t('events_data.ena_session.location')
-            "events_data": {
-                "18smotra": {
-                    "title": "18. Međunarodna smotra folklora Vitez",
-                },
-                "farmalavandi":{
-                    "title": "Farma Lavandi",
-                },
-                "ena_sesija" :{
-                    "title": "Ena sesija slikanja",
-                },
-                "smotraturbe2026":{
-                    "title": "Smotra folklora Turbe 2026",
-                },
-                "nyhavnkopenhagen2026":{
-                    "title": "Nyhavn Kopenhagen",
-                    "location":"Kopenhagen, Dasnka"
-                },
-                "gradkopenhagen2026":{
-                    "title": "Grad Kopenhagen",
-                    "location":"Kopenhagen, Dasnka"
-                },
-                "centargradakopenhagena2026":{
-                    "title": "Centar grada Kopenhagena",
-                    "location":"Kopenhagen, Dasnka"
-                },
-                "tivoliyggardens2026":{
-                    "title": "Tivoli Omladinska garda",
-                    "location":"Kopenhagen, Dasnka"
-                },
-                "tivoligarden2026":{
-                    "title": "Tivoli Gardens",
-                    "location":"Kopenhagen, Dasnka"
-                },
-                "baltaslikanje26":{
-                    "title": "Ednan Baltić - sesija slikanja"
-                },
-                "tradicionalnibajramskosijelo_nma2026":{
-                    "title": "Tradicionalno Bajramsko sijelo 'Nek mirišu avlije'"
-                },
-                "prom-msst2026":{
-                    "title": "Matura 2026. Mješovita srednje škole Travnik"
-                },
-                "ahmedvarupamatura2026":{
-                    "title": "Ahmed Varupa Matura 2026"
-                },
-                "amilapezermatura2026":{
-                    "title": "Amila Pezer Matura 2026"
-                },
-                "amiladajicmatura2026":{
-                    "title": "Amila Dajić Matura 2026"
-                },
-                "edinsuljevicmatura2026":{
-                    "title": "Edin Suljević Matura 2026"
-                },
-                "ednatulummatura2026":{
-                    "title": "Edna Talam Matura 2026"
-                },
-                "prom-mstsT2026":{
-                    "title": "Matura 2026. Mješovita srednje tehničke škole Travnik"
-                },
-                "amarhodzicmatura2026":{
-                    "title": "Amar Hodžić Matura 2026"
-                },
-                "danotvorenihvrataptf2026":{
-                    "title": "Dan otvorenih vrata Univerziteta u Zenici 2026."
-                },
-            }
         },
 
     },
     en: {
         translation: {
+
+            // Common
+            "brand": "Kemal Photography",
+            "photos_count": "{{count}} photos",
+            "language": "Language",
+            "open_menu": "Open menu",
+            "close_menu": "Close menu",
+            "meta_home": "Kemal Photography – photographer from Vitez",
+            "meta_portfolio": "Portfolio",
+            "meta_about": "About me",
+            "meta_services": "Services & pricing",
+            "meta_contact": "Contact",
+            "meta_description": "Photographer from Vitez, Bosnia and Herzegovina: weddings, proms, portraits, sports and events.",
+
+            // Portfolio filters
+            "filter_all": "All",
+            "filter": {
+                "weddings": "Weddings",
+                "proms": "Proms",
+                "portraits": "Portraits",
+                "events": "Events",
+                "sports": "Sports",
+                "travel": "Travel"
+            },
+
+            // Gallery
+            "event_about": "About this event",
+            "event_details": "Event details",
+            "event_gallery": "Photo gallery",
+            "event_not_found_desc": "This gallery is being prepared or has been removed.",
+            "lightbox_close": "Close",
+            "lightbox_prev": "Previous photo",
+            "lightbox_next": "Next photo",
+
+            // Contact form
+            "form_phone": "Phone number",
+            "form_date": "Event date (if known)",
+            "form_send_whatsapp": "Send via WhatsApp",
+            "form_send_email": "Send via e-mail",
+            "form_hint": "I will reply to the e-mail you entered, usually within 24 hours.",
+            "form_sending": "Sending...",
+            "form_service": {
+                "weddings": "Wedding",
+                "proms": "Prom",
+                "portraits": "Portrait session",
+                "events": "Event",
+                "sports": "Sports",
+                "other": "Other"
+            },
+            "msg_greeting": "Hi Kemal, I'm sending an inquiry from your website.",
+            "contact_quick": "Fastest via message",
+            "service_inquiry": "Send an inquiry",
             // Navigation
             "hero_capturing": "Capturing",
             "hero_moments": "beautiful moments",
@@ -262,7 +307,7 @@ const resources = {
             },
             "services_hero_title": "Services",
             "equipment_title": "Photography Equipment",
-            "equipment_subtitle": "We use top-tier Canon optics and professional bodies to ensure every pixel in your photos is perfect.",
+            "equipment_subtitle": "I work with Canon gear and professional lenses so that every photo is sharp, clear and print-ready.",
             "equipment_cat": {
                 "cameras": "Cameras",
                 "lenses": "Canon EF & EF-S Lenses",
@@ -283,6 +328,12 @@ const resources = {
                     "f1": "1-4 hours session",
                     "price": "On request"
                 },
+                "proms": {
+                    "title": "Proms",
+                    "description": "Individual and group photos for prom nights and graduation shoots.",
+                    "f1": "Shoot at a location of your choice",
+                    "price": "On request"
+                },
                 "events": {
                     "title": "Events",
                     "description": "Professional coverage of cultural, social, and private events.",
@@ -292,7 +343,7 @@ const resources = {
                 "sports": {
                     "title": "Sports",
                     "description": "",
-                    "f1": "Football/Soccer, Futsal, Basketball, Table Tennis, Tennis",
+                    "f1": "Football, futsal, basketball, table tennis, tennis",
                     "price": "On request"
                 }
             },
@@ -310,73 +361,6 @@ const resources = {
                 "service": "Please select a service",
                 "message": "Message must be at least 10 characters"
             },
-            "events_data": {
-                "18smotra": {
-                    "title": "18th International Folklore Festival in Vitez",
-                },
-                "farmalavandi":{
-                    "title": "lavander Farm",
-                },
-                "ena_sesija" :{
-                    "title": "Ena photo session",
-                },
-                "smotraturbe2026":{
-                    "title": "Folklore festival Turbe 2026",
-                },
-                "nyhavnkopenhagen2026":{
-                    "title": "Nyhavn Copenhagen",
-                    "location":"Copenhagen, Denmark"
-                },
-                "gradkopenhagen2026":{
-                    "title": "City of Copenhagen",
-                    "location":"Copenhagen, Denmark"
-                },
-                "centargradakopenhagena2026":{
-                    "title": "Copenhagen city center",
-                    "location":"Copenhagen, Denmark"
-                },
-                "tivoliyggardens2026":{
-                    "title": "Tivoli Youth Guard",
-                    "location":"Copenhagen, Denmark"
-                },//tivoligarden2026
-                "tivoligarden2026":{
-                    "title": "Tivoli Gardens",
-                    "location":"Copenhagen, Denmark"
-                },
-                "baltaslikanje26":{
-                    "title": "Ednan Baltić photo session"
-                },
-                "tradicionalnibajramskosijelo_nma2026":{
-                    "title": "Traditional Eid Gathering 'Let the courtyards be fragrant.'"
-                },
-                "prom-msst2026":{
-                    "title": "Class of 2026 Graduation – Travnik Mixed High School"
-                },
-                "ahmedvarupamatura2026":{
-                    "title": "Ahmed Varupa Prom 2026"
-                },
-                "amilapezermatura2026":{
-                    "title": "Amila Pezer Prom 2026"
-                },
-                "amiladajicmatura2026":{
-                    "title": "Amila Dajić Prom 2026"
-                },
-                "edinsuljevicmatura2026":{
-                    "title": "Edin Suljević Prom 2026"
-                },
-                "ednatulummatura2026":{
-                    "title": "Edna Talam Prom 2026"
-                },
-                "prom-mstsT2026":{
-                    "title": "Class of 2026 – Travnik Technical High School"
-                },
-                "amarhodzicmatura2026":{
-                    "title": "Amar Hodžić Prom 2026"
-                },
-                "danotvorenihvrataptf2026":{
-                    "title": "University of Zenica Open Day 2026"
-                },
-            }
         }
     }
 };
@@ -385,11 +369,19 @@ i18n
     .use(initReactI18next)
     .init({
         resources,
-        lng: "bs",
+        lng: savedLanguage,
         fallbackLng: "bs",
         interpolation: {
             escapeValue: false
         }
     });
+
+// <html lang="..."> prati odabrani jezik (bitno za Google i čitače ekrana)
+const syncLanguage = (lng) => {
+    document.documentElement.lang = lng;
+    try { localStorage.setItem('lang', lng); } catch { /* privatni način rada */ }
+};
+syncLanguage(i18n.language);
+i18n.on('languageChanged', syncLanguage);
 
 export default i18n;

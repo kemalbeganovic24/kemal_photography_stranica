@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 
 const ImageGallery = ({ images }) => {
+    const { t } = useTranslation();
     const [selectedImage, setSelectedImage] = useState(null);
 
     const openLightbox = (index) => {
@@ -13,17 +15,30 @@ const ImageGallery = ({ images }) => {
         setSelectedImage(null);
     };
 
-    const goToPrevious = () => {
-        if (selectedImage !== null) {
-            setSelectedImage(selectedImage === 0 ? images.length - 1 : selectedImage - 1);
-        }
-    };
+    const goToPrevious = useCallback(() => {
+        setSelectedImage((i) => (i === null ? null : i === 0 ? images.length - 1 : i - 1));
+    }, [images.length]);
 
-    const goToNext = () => {
-        if (selectedImage !== null) {
-            setSelectedImage(selectedImage === images.length - 1 ? 0 : selectedImage + 1);
-        }
-    };
+    const goToNext = useCallback(() => {
+        setSelectedImage((i) => (i === null ? null : i === images.length - 1 ? 0 : i + 1));
+    }, [images.length]);
+
+    // Tastatura u lightboxu: ← → za listanje, Esc za zatvaranje; blokira skrolanje stranice ispod
+    useEffect(() => {
+        if (selectedImage === null) return undefined;
+        const onKey = (e) => {
+            if (e.key === 'ArrowLeft') goToPrevious();
+            else if (e.key === 'ArrowRight') goToNext();
+            else if (e.key === 'Escape') setSelectedImage(null);
+        };
+        window.addEventListener('keydown', onKey);
+        const prevOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        return () => {
+            window.removeEventListener('keydown', onKey);
+            document.body.style.overflow = prevOverflow;
+        };
+    }, [selectedImage, goToPrevious, goToNext]);
 
     return (
         <>
@@ -32,8 +47,9 @@ const ImageGallery = ({ images }) => {
                     <motion.div
                         key={image.id}
                         initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: index * 0.1 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: '100px' }}
+                        transition={{ delay: (index % 3) * 0.08 }}
                         className="cursor-pointer group"
                         onClick={() => openLightbox(index)}
                     >
@@ -43,6 +59,7 @@ const ImageGallery = ({ images }) => {
                                 alt={image.alt}
                                 className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
                                 loading="lazy"
+                                decoding="async"
                             />
                             <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300" />
                         </div>
@@ -63,7 +80,7 @@ const ImageGallery = ({ images }) => {
                         <button
                             onClick={closeLightbox}
                             className="absolute top-4 right-4 text-white hover:text-gray-300 z-10"
-                            aria-label="Close lightbox"
+                            aria-label={t('lightbox_close')}
                         >
                             <X className="h-8 w-8" />
                         </button>
@@ -74,7 +91,7 @@ const ImageGallery = ({ images }) => {
                                 goToPrevious();
                             }}
                             className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white hover:text-gray-300 z-10"
-                            aria-label="Previous image"
+                            aria-label={t('lightbox_prev')}
                         >
                             <ChevronLeft className="h-8 w-8" />
                         </button>
@@ -85,7 +102,7 @@ const ImageGallery = ({ images }) => {
                                 goToNext();
                             }}
                             className="absolute right-4 top-1/2 transform -translate-y-1/2 text-white hover:text-gray-300 z-10"
-                            aria-label="Next image"
+                            aria-label={t('lightbox_next')}
                         >
                             <ChevronRight className="h-8 w-8" />
                         </button>

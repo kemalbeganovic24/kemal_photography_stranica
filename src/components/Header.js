@@ -28,17 +28,17 @@ const Header = () => {
                 <div className="flex justify-between items-center h-16">
                     <Link to="/" className="flex items-center space-x-2">
                         <Camera className="h-8 w-8 text-fuchsia-600" />
-                        <span className="text-xl font-bold text-slate-800">Kemal Photography</span>
+                        <span className="text-xl font-bold text-slate-800 whitespace-nowrap">Kemal Photography</span>
                     </Link>
 
                     {/* Desktop Menu */}
-                    <div className="hidden md:flex items-center space-x-8">
+                    <div className="hidden lg:flex items-center space-x-8">
                         <div className="flex space-x-6">
                             {navigation.map((item) => (
                                 <Link
                                     key={item.href}
                                     to={item.href}
-                                    className={`px-3 py-2 text-sm font-medium transition-colors duration-200 ${
+                                    className={`px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors duration-200 ${
                                         isActive(item.href)
                                             ? 'text-fuchsia-600 border-b-2 border-fuchsia-600'
                                             : 'text-slate-800 hover:text-fuchsia-600'
@@ -78,7 +78,9 @@ const Header = () => {
                     {/* Mobile menu button */}
                     <button
                         onClick={() => setIsMenuOpen(!isMenuOpen)}
-                        className="md:hidden p-2 rounded-md text-slate-800 hover:text-fuchsia-600"
+                        className="lg:hidden p-2 rounded-md text-slate-800 hover:text-fuchsia-600"
+                        aria-label={isMenuOpen ? t('close_menu') : t('open_menu')}
+                        aria-expanded={isMenuOpen}
                     >
                         {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
                     </button>
@@ -86,7 +88,7 @@ const Header = () => {
 
                 {/* Mobile Menu */}
                 {isMenuOpen && (
-                    <div className="md:hidden py-4 border-t border-gray-200 space-y-4">
+                    <div className="lg:hidden py-4 border-t border-gray-200 space-y-4">
                         <div className="space-y-1">
                             {navigation.map((item) => (
                                 <Link
@@ -106,7 +108,7 @@ const Header = () => {
 
                         {/* Mobile Gumbi za jezik */}
                         <div className="flex items-center space-x-3 px-3 pt-4 border-t border-slate-100">
-                            <span className="text-xs text-slate-500">Jezik:</span>
+                            <span className="text-xs text-slate-500">{t('language')}:</span>
                             <button
                                 onClick={() => { changeLanguage('bs'); setIsMenuOpen(false); }}
                                 className={`px-3 py-1 text-sm font-bold rounded ${

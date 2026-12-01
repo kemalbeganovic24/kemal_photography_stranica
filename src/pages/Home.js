@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Camera, Award, Users } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import ReactGA from 'react-ga4';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next'; // <-- 1. UVOZIMO PRIJEVOD
@@ -8,41 +8,14 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import EventCard from '../components/EventCard';
 import Pozadina from '../assets/pozadinskaslika2026.jpeg';
+import PageMeta from '../components/PageMeta';
+import { sortedEvents, toViewModel } from '../data/events';
 
 const Home = () => {
-    const { t } = useTranslation(); // <-- 2. AKTIVIRAMO PRIJEVOD
+    const { t, i18n } = useTranslation();
 
-    const featuredEvents = [
-        {
-            id: 'kerim_i_adna_2026',
-            title: 'Kerim & Adna',
-            description: '',
-            date: '24.10.2026.',
-            location: 'Zenica, BiH',
-            coverImage: 'https://loojmdgwtbcuphthylls.supabase.co/storage/v1/object/public/portfolio/ak2-24.jpg',
-            imageCount: 20,
-        },
-        {
-            id: 'almir_i_monika_2026',
-            title: 'Almir & Monika',
-            description: '',
-            date: '20.09.2026.',
-            location: 'Vitez, BiH',
-            coverImage: 'https://loojmdgwtbcuphthylls.supabase.co/storage/v1/object/public/portfolio/almirkm-1.jpg',
-            imageCount: 8,
-        },
-        {
-            id: 'amar_kanita_2026',
-            title: 'Amar & Kanita',
-            description: '',
-            date: '22.08.2026.',
-            location: 'Vitez, BiH',
-            coverImage: 'https://loojmdgwtbcuphthylls.supabase.co/storage/v1/object/public/portfolio/amarkanitacover.jpg',
-            imageCount: 15,
-        },
-
-
-    ];
+    // 3 najnovija događaja automatski iz data/events.js
+    const featuredEvents = sortedEvents.slice(0, 3).map((e) => toViewModel(e, i18n.language));
 
     const trackPortfolioClick = () => {
         ReactGA.event({
@@ -60,6 +33,7 @@ const Home = () => {
 
     return (
         <div className="min-h-screen bg-white">
+            <PageMeta />
             <Header />
 
             {/* Hero Section */}
@@ -67,7 +41,8 @@ const Home = () => {
                 <div className="absolute inset-0">
                     <img
                         src={Pozadina}
-                        alt="Photography hero"
+                        alt="Kemal Photography"
+                        fetchPriority="high"
                         className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-r from-slate-800/70 to-transparent" />

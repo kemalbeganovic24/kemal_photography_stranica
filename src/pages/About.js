@@ -4,12 +4,14 @@ import { Camera, Award, Heart, Users } from 'lucide-react';
 import Header from '../components/Header';
 import { useTranslation } from 'react-i18next';
 import Footer from '../components/Footer';
+import PageMeta from '../components/PageMeta';
 import omeni from '../assets/pozadina.jpg'
 
 const About = () => {
     const { t } = useTranslation();
     return (
         <div className="min-h-screen bg-white">
+            <PageMeta title={t('meta_about')} />
             <Header />
 
             {/* Hero Section */}

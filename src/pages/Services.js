@@ -1,20 +1,24 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Camera, Users, Building, Heart, Star, Disc, Zap, ShieldCheck } from 'lucide-react';
+import { Camera, Users, Building, Heart, Star, Disc, Zap, ShieldCheck, GraduationCap, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import ReactGA from 'react-ga4';
 
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import PageMeta from '../components/PageMeta';
 
 import kamera from "../assets/eos1200d.jpg";
 import kamera1 from "../assets/760d.jpg";
+import kamera2 from "../assets/6dmarkii.jpg";
 
 import canon from "../assets/objektiv1.jpg";
 import canon1 from "../assets/objektiv2.jpg";
 import canon2 from "../assets/objektiv3.jpg";
 import canon3 from "../assets/objektiv4.jpg";
 import canon4 from "../assets/objektiv5.jpg";
+import canon5 from "../assets/canonlens70200.jpg";
 
 import godox from "../assets/godox.jpg";
 import tripod from "../assets/tripod.jpg";
@@ -44,6 +48,14 @@ const Services = () => {
             price: t('services_list.portraits.price'),
         },
         {
+            key: 'proms',
+            icon: GraduationCap,
+            title: t('services_list.proms.title'),
+            description: t('services_list.proms.description'),
+            features: [t('services_list.proms.f1')],
+            price: t('services_list.proms.price'),
+        },
+        {
             key: 'events',
             icon: Building,
             title: t('services_list.events.title'),
@@ -66,6 +78,7 @@ const Services = () => {
             category: t('equipment_cat.cameras'),
             icon: Camera,
             items: [
+                { name: 'Canon EOS 6D MARK II', image: kamera2 },
                 { name: 'Canon EOS 760D', image: kamera1 },
                 { name: 'Canon EOS 1200D', image: kamera },
             ],
@@ -74,6 +87,7 @@ const Services = () => {
             category: t('equipment_cat.lenses'),
             icon: Disc,
             items: [
+                { name: 'EF 70-200mm f/2.8 IS USM', image: canon5 },
                 { name: 'EF 24-70mm f/2.8 L USM', image: canon },
                 { name: 'EF-S 55-250mm 1:4-5.6', image: canon4 },
                 { name: 'EF 35-105mm 1:4-5.5-5.6', image: canon3 },
@@ -102,6 +116,7 @@ const Services = () => {
 
     return (
         <div className="min-h-screen bg-white">
+            <PageMeta title={t('meta_services')} />
             <Header />
 
             {/* Hero Section */}
@@ -116,6 +131,52 @@ const Services = () => {
                             {t('services_hero_title')}
                         </h1>
                     </motion.div>
+                </div>
+            </section>
+
+            {/* Services Grid */}
+            <section className="py-20">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        {services.map((service, index) => (
+                            <motion.div
+                                key={service.key}
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ delay: index * 0.2 }}
+                                onClick={() => trackServiceClick(service.title)}
+                                className="flex flex-col bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition-shadow duration-300"
+                            >
+                                <div className="flex items-center mb-6">
+                                    <div className="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-r from-fuchsia-600 to-orange-500 text-white rounded-lg mr-4">
+                                        <service.icon className="h-6 w-6" />
+                                    </div>
+                                    <div>
+                                        <h3 className="text-2xl font-bold text-slate-800">{service.title}</h3>
+                                        <p className="text-fuchsia-600 font-semibold">{service.price}</p>
+                                    </div>
+                                </div>
+                                {service.description && (
+                                    <p className="text-gray-600 mb-6">{service.description}</p>
+                                )}
+                                <ul className="space-y-2">
+                                    {service.features.filter(Boolean).map((feature, featureIndex) => (
+                                        <li key={featureIndex} className="flex items-center text-gray-600">
+                                            <Star className="h-4 w-4 text-fuchsia-600 mr-2 flex-shrink-0" />
+                                            {feature}
+                                        </li>
+                                    ))}
+                                </ul>
+                                <Link
+                                    to={`/contact?usluga=${service.key}`}
+                                    className="mt-6 pt-2 inline-flex items-center self-start font-semibold text-fuchsia-600 hover:text-orange-500 transition-colors"
+                                >
+                                    {t('service_inquiry')}
+                                    <ArrowRight className="ml-2 h-4 w-4" />
+                                </Link>
+                            </motion.div>
+                        ))}
+                    </div>
                 </div>
             </section>
 
@@ -176,45 +237,6 @@ const Services = () => {
                                     ))}
                                 </div>
                             </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* Services Grid */}
-            <section className="py-20">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        {services.map((service, index) => (
-                            <motion.div
-                                key={service.key}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                transition={{ delay: index * 0.2 }}
-                                onClick={() => trackServiceClick(service.title)}
-                                className="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition-shadow duration-300 cursor-pointer"
-                            >
-                                <div className="flex items-center mb-6">
-                                    <div className="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-r from-fuchsia-600 to-orange-500 text-white rounded-lg mr-4">
-                                        <service.icon className="h-6 w-6" />
-                                    </div>
-                                    <div>
-                                        <h3 className="text-2xl font-bold text-slate-800">{service.title}</h3>
-                                        <p className="text-fuchsia-600 font-semibold">{service.price}</p>
-                                    </div>
-                                </div>
-                                {service.description && (
-                                    <p className="text-gray-600 mb-6">{service.description}</p>
-                                )}
-                                <ul className="space-y-2">
-                                    {service.features.map((feature, featureIndex) => (
-                                        <li key={featureIndex} className="flex items-center text-gray-600">
-                                            <Star className="h-4 w-4 text-fuchsia-600 mr-2 flex-shrink-0" />
-                                            {feature}
-                                        </li>
-                                    ))}
-                                </ul>
-                            </motion.div>
                         ))}
                     </div>
                 </div>
