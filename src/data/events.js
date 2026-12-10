@@ -7,6 +7,35 @@ export const STORAGE_BASE = 'https://loojmdgwtbcuphthylls.supabase.co/storage/v1
 
 export const events = [
     {
+        id: "selma_skulj_2026",
+        category: "portraits",
+        title: "Selma Škulj",
+        date: "08.12.2026.",
+        location: "Zenica, BiH",
+        description: "",
+        cover: "aida-08.jpg",
+        images: [
+            "9.jpg", "4.jpg", "aida-01.jpg", "aida-02.jpg",
+            "aida-03.jpg", "aida-04.jpg", "aida-09.jpg", "aida-10.jpg",
+            "aida-11.jpg", "aida-13.jpg", "selma-1.jpg", "selma-2.jpg",
+
+        ],
+    },
+    {
+        id: "aida_terzic_2026",
+        category: "portraits",
+        title: "Aida Terzić",
+        date: "08.12.2026.",
+        location: "Zenica, BiH",
+        description: "",
+        cover: "3.jpg",
+        images: [
+            "3.jpg", "4.jpg", "aida-05.jpg", "aida-06.jpg",
+            "aida-07.jpg","aida-10.jpg",
+            "aida-11.jpg", "aida-12.jpg",
+        ],
+    },
+    {
         id: "kerim_i_adna_2026",
         category: "weddings",
         title: "Kerim & Adna",
