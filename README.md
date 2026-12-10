@@ -1,6 +1,6 @@
 # Kemal Photography
 
-Moja web stranica s fotografskim portfoliom **Kemal Photography**, freelance fotograf iz Viteza (Bosna i Hercegovina). Na njoj su sportske, event, portretne i putopisne fotografije i fotografije vjenčanja.
+Moja web stranica s fotografskim portfoliom **Kemal Photography**, freelance fotograf iz Viteza (Bosna i Hercegovina). Na njoj su sportske, event, portretne, putopisne fotografije i fotografije vjenčanja.
 
 🔗 **Stranica uživo:** [kemal-photography.onrender.com](https://kemal-photography.onrender.com)
 
