@@ -30,7 +30,7 @@ export const events = [
         description: "",
         cover: "3.jpg",
         images: [
-            "3.jpg", "4.jpg", "aida-05.jpg", "aida-06.jpg",
+            "3.jpg", "aida-05.jpg", "aida-06.jpg",
             "aida-07.jpg","aida-10.jpg",
             "aida-11.jpg", "aida-12.jpg",
         ],
