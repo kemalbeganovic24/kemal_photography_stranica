@@ -1,71 +1,93 @@
-# Getting Started with Create React App
+# Kemal Photography
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Moja web stranica s fotografskim portfoliom **Kemal Photography**, freelance fotograf iz Viteza (Bosna i Hercegovina). Na njoj su sportske, event, portretne i putopisne fotografije i fotografije vjenčanja.
 
-## Available Scripts
+🔗 **Stranica uživo:** [kemal-photography.onrender.com](https://kemal-photography.onrender.com)
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## O projektu
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Od 2021. fotografišem sportske utakmice, događaje i portrete u Vitezu i okolini, a ova stranica je mjesto gdje se taj rad nalazi. Sam sam je dizajnirao i napravio kao React aplikaciju. Fotografije se učitavaju iz cloud storagea, pa repozitorij ostaje mali, a galeriju je lako ažurirati.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Funkcionalnosti
 
-### `npm test`
+- Galerije fotografija po kategorijama: sport, događaji, portreti, putovanja
+- Dva jezika, **bosanski i engleski**, uz promjenu jezika u samoj stranici
+- Prilagođen prikaz za mobitel, tablet i desktop
+- Slike se učitavaju iz **Supabase Storagea** umjesto da su dio same aplikacije
+- Kontakt podaci za fotografisanje
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## Tehnologije
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+| Oblast | Korišteno |
+|---|---|
+| Frontend | React (Create React App) |
+| Stilizovanje | Tailwind CSS |
+| Prevod | i18n (bosanski / engleski) |
+| Pohrana slika | Supabase Storage |
+| Hosting | Render (static site) |
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+**Oprema:** Canon EOS 6D Mark II, Canon EF 70–200mm f/2.8. Obrada u Adobe Lightroomu.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## Pokretanje lokalno
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Potrebno je imati **Node.js 18+** i npm.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+git clone https://github.com/kemalbeganovic24/<ime-repoa>.git
+cd <ime-repoa>
+npm install
+npm start
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Aplikacija se otvara na `http://localhost:3000`.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Varijable okruženja
 
-## Learn More
+U korijenu projekta napravi fajl `.env` s podacima tvog Supabase projekta:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```
+REACT_APP_SUPABASE_URL=url-tvog-projekta
+REACT_APP_SUPABASE_ANON_KEY=tvoj-anon-kljuc
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+> Fajl `.env` nikad ne stavljaj na GitHub. Naveden je u `.gitignore`.
 
-### Code Splitting
+### Build
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```bash
+npm run build
+```
 
-### Analyzing the Bundle Size
+Produkcijska verzija se pravi u folderu `build/`.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+---
 
-### Making a Progressive Web App
+## Objavljivanje
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Stranica je objavljena kao **Render Static Site**:
 
-### Advanced Configuration
+| Postavka | Vrijednost |
+|---|---|
+| Branch | `main` |
+| Build Command | `npm install && npm run build` |
+| Publish Directory | `build` |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Iste varijable okruženja dodaj i na Renderu, pod **Environment**. Svaki push na `main` automatski objavljuje novu verziju.
 
-### Deployment
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## Autorska prava
 
-### `npm run build` fails to minify
+Sve fotografije © Kemal Beganović. Nije ih dozvoljeno koristiti, kopirati ni objavljivati bez dozvole. Izvorni kod je javan u svrhu portfolija.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-# kemal_photography_stranica
+## Kontakt
+
+- 📧 [kemalbeganovic77@gmail.com](mailto:kemalbeganovic77@gmail.com)
+- 💻 Developer portfolio: [kemal-beganovic.onrender.com](https://kemal-beganovic.onrender.com)
+- 🐙 [github.com/kemalbeganovic24](https://github.com/kemalbeganovic24)
