@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Camera, Instagram, Facebook, Mail, Phone, Linkedin } from 'lucide-react';
+import { Camera, Instagram, Facebook, Mail, Phone, Linkedin, CodeXml  } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { CONTACT, telLink, mailLink } from '../data/contact';
 
@@ -8,6 +8,7 @@ const socials = [
     { href: CONTACT.instagram, label: 'Instagram', Icon: Instagram },
     { href: CONTACT.facebook, label: 'Facebook', Icon: Facebook },
     { href: CONTACT.linkedin, label: 'LinkedIn', Icon: Linkedin },
+    { href: CONTACT.portofolio, label: 'Portofolio', Icon: CodeXml },
 ];
 
 const Footer = () => {

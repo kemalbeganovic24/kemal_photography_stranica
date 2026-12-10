@@ -1,12 +1,12 @@
-// Kontakt podaci na jednom mjestu – koriste ih Kontakt stranica, footer i forma.
 export const CONTACT = {
     email: 'kemalbeganovic77@gmail.com',
     phoneDisplay: '+387 62 890 153',
-    phoneIntl: '38762890153', // bez + i razmaka, za WhatsApp / Viber / tel:
+    phoneIntl: '38762890153',
     location: '72250 Vitez',
     instagram: 'https://www.instagram.com/kemal_.photography/',
     facebook: 'https://www.facebook.com/share/17YYXbQzui/',
     linkedin: 'https://www.linkedin.com/in/kemal-beganovi%C4%87-53a63b357/',
+    portofolio: 'https://kemal-beganovic.onrender.com/'
 };
 
 export const telLink = `tel:+${CONTACT.phoneIntl}`;
